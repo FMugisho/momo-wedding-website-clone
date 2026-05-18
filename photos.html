@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Monique Johnson and Wilson Vivas's Wedding Website</title>
+    <link rel="icon" type="image/x-icon" href="/photos/icons/MW%20Icon.png">
+
+    <!-- Google Fonts - Amiri -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@300;400&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div id="app">
+    <!-- Background -->
+    <div class="background"></div>
+
+    <!-- Main Container -->
+    <div class="main-container">
+        <!-- Horizontal Layout -->
+        <div class="horizontal-layout home-page">
+            <!-- Top Frame -->
+            <div id="topFrame" class="top-frame"></div>
+
+            <!-- Mobile Header Spacer -->
+            <div class="mobile-header-spacer"></div>
+
+            <!-- Mobile Header -->
+            <header class="mobile-header">
+                <div class="initials-container">
+                    <img src="/photos/icons/MW%20Icon.png" alt="Monique & Wilson Monogram" class="initials-image">
+                </div>
+                <h2 data-testid="header-couple-names" class="couple-names">Monique & Wilson</h2>
+                <div data-testid="header-wedding-date-location" class="wedding-info">August 8, 2026 • Windham, NY</div>
+                <div data-testid="header-countdown" class="countdown">391 Days To Go!</div>
+            </header>
+
+            <!-- Desktop Header -->
+            <header class="desktop-header">
+                <div class="initials-container">
+                    <img src="/photos/icons/MW%20Icon.png" alt="Monique & Wilson Monogram" class="initials-image">
+                </div>
+                <h1 data-testid="header-couple-names" class="couple-names">Monique & Wilson</h1>
+                <div data-testid="header-wedding-date-location" class="wedding-info">August 8, 2026 • Windham, NY</div>
+                <div data-testid="header-countdown" class="countdown">391 Days To Go!</div>
+            </header>
+
+            <!-- Desktop Navigation -->
+            <div data-testid="desktop-nav-wrapper" class="desktop-nav-wrapper">
+                <nav class="desktop-nav">
+                    <div class="nav-container">
+                        <ul data-testid="desktop-nav-row-1" class="nav-row">
+                            <li class="nav-item">
+                                <a class="nav-link active" href="index.html">
+                                    <span class="nav-text">Home</span>
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="our-story.html">
+                                    <span class="nav-text">Our Story</span>
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="photos.html">
+                                    <span class="nav-text">Photos</span>
+                                </a>
+                            </li>
+                        </ul>
+                        <ul data-testid="desktop-nav-row-2" class="nav-row">
+                            <li class="nav-item">
+                                <a class="nav-link" href="q-a.html">
+                                    <span class="nav-text">Q + A</span>
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="travel.html">
+                                    <span class="nav-text">Travel</span>
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="things-to-do.html">
+                                    <span class="nav-text">Things to Do</span>
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+                </nav>
+            </div>
+
+            <!-- Mobile Navigation -->
+            <div data-testid="mobile-nav-wrapper" class="mobile-nav-wrapper">
+                <div class="mobile-nav-button-container">
+                    <button data-testid="MobileNav__Button" class="mobile-nav-button">
+                        <div data-testid="HamburgerIcon" class="hamburger-icon">
+                            <span class="hamburger-line"></span>
+                            <span class="hamburger-line"></span>
+                            <span class="hamburger-line"></span>
+                            <span class="hamburger-line"></span>
+                        </div>
+                        <span class="sr-only">Menu Button</span>
+                    </button>
+                </div>
+                <!-- Mobile Header Tab
+                <div class="mobile-nav-header">
+                </div>
+                -->
+                <nav role="navigation" class="mobile-nav">
+                    <div class="mobile-nav-content">
+                        <ul class="mobile-nav-list">
+                            <li class="mobile-nav-item">
+                                <a class="nav-link" href="index.html">
+                                    <span class="nav-text">Home</span>
+                                </a>
+                            </li>
+                            <li class="mobile-nav-item">
+                                <a class="nav-link" href="our-story.html">
+                                    <span class="nav-text">Our Story</span>
+                                </a>
+                            </li>
+                            <li class="mobile-nav-item">
+                                <a class="nav-link" href="photos.html">
+                                    <span class="nav-text">Photos</span>
+                                </a>
+                            </li>
+                            <li class="mobile-nav-item">
+                                <a class="nav-link" href="q-a.html">
+                                    <span class="nav-text">Q + A</span>
+                                </a>
+                            </li>
+                            <li class="mobile-nav-item">
+                                <a class="nav-link" href="travel.html">
+                                    <span class="nav-text">Travel</span>
+                                </a>
+                            </li>
+                            <li class="mobile-nav-item">
+                                <a class="nav-link" href="things-to-do.html">
+                                    <span class="nav-text">Things to Do</span>
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+                </nav>
+            </div>
+
+            <!-- Content Area -->
+            <div class="content-area">
+                <!-- Products Grid App Root -->
+                <div id="products-grid-app-root" data-member-id="00cd22b3-6b17-4cc7-a3cb-4b73a83baf3f" data-application="wedding website" class="products-grid-app-root"></div>
+
+                <!-- Date and Location Section -->
+                <div class="date-location-section">
+                    <div class="date-section">
+                        <div class="date-text">
+                            <span>August 8, 2026</span>
+                        </div>
+                    </div>
+                    <div class="location-section">
+                        <div class="location-text">Windham<br/> NY</div>
+                    </div>
+                </div>
+
+                <!-- Event Section -->
+                <div data-testid="event-row-0" class="event-row">
+                    <div data-testid="event-0e3d3c0e-7cc2-4a05-a75d-d24328316394" class="event-container">
+                        <div class="event-content">
+                            <h4 class="event-title">Wedding Day</h4>
+                            <div class="event-date">August 8, 2026</div>
+                            <div class="event-time"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Timeline Section -->
+                <div class="timeline-section">
+                    <div class="timeline-item">
+                        <span class="timeline-time">4:30 PM</span>
+                        <span class="timeline-event">Ceremony</span>
+                    </div>
+                    <div class="timeline-item">
+                        <span class="timeline-time">5:00 PM</span>
+                        <span class="timeline-event">Cocktail Hour</span>
+                    </div>
+                    <div class="timeline-item">
+                        <span class="timeline-time">6:00 PM – 10:00 PM</span>
+                        <span class="timeline-event">Reception</span>
+                    </div>
+                </div>
+
+                <!-- Windham Manor Logo Row -->
+                <div class="windham-manor-row">
+                    <img src="/photos/icons/Windham Manor.png" alt="Windham Manor Logo" class="windham-manor-logo">
+                    <div class="windham-manor-info">
+                        <span class="windham-manor-text">Windham Manor</span>
+                        <div class="windham-manor-address">1161 County Rt. 10<br>Windham NY 12496</div>
+                    </div>
+                </div>
+        <!-- Footer -->
+        <footer class="footer">
+            <div class="footer-content">
+                <div class="footer-initials">
+                    <div class="footer-initials-text">M&W</div>
+                    <div class="footer-date">8.8.2026</div>
+                </div>
+            </div>
+            <div class="footer-background"></div>
+        </footer>
+    </div>
+</div>
+</div>
+</div>
+
+    <script src="script.js"></script>
+</body>
+</html> 

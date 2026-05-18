@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <link rel="icon" type="image/x-icon" href="/photos/icons/MW%20Icon.png">
+
+    <title>Save the Date - Monique and Wilson</title>
+
+    <!-- Open Graph tags for link previews -->
+    <meta property="og:title" content="Save the Date - Monique and Wilson" />
+    <meta property="og:url" content="https://savethedate.moniqueandwilson.com" />
+    <meta property="og:image" content="https://savethedate.moniqueandwilson.com/photos/icons/MW%20Icon.png" />
+    <meta property="og:type" content="website" />
+
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            margin: 0;
+            background-color: #e4e9e7;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+        }
+
+        video {
+            width: 100%;
+            height: auto;
+            display: block;
+            align-content: center;
+        }
+
+        .content {
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            opacity: 0;
+            transition: opacity 1s ease-in-out;
+        }
+
+        .content.show {
+            display: flex;
+            opacity: 1;
+        }
+
+        #save-the-date {
+            width: 100%;
+            max-width: 800px;
+            height: auto;
+            display: block;
+            border-radius: 2px;
+            margin: 25px auto 0 auto;
+            padding: 0 16px;
+
+            /* start state */
+            opacity: 0;
+            transform: scale(0.8);
+        }
+
+        .content.show #save-the-date {
+            animation: fadeScaleIn 2s ease-out forwards;
+        }
+
+        @keyframes fadeScaleIn {
+            0% {
+                opacity: 0;
+                transform: scale(0.8);
+            }
+            100% {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        @media (max-width: 600px) {
+            html, body {
+                height: 100%;
+                min-height: 100vh;
+                margin: 0;
+                padding: 0;
+            }
+
+            body {
+                display: flex;
+                flex-direction: column;
+                justify-content: center;
+                align-items: center;
+            }
+
+            #save-the-date {
+                max-width: 90%;
+                padding: 0 8px;
+                border-radius: 0;
+            }
+
+            video {
+                max-width: 100%;
+                border-radius: 0;
+            }
+        }
+
+        #address-button {
+            margin-top: 20px;
+            font-family: 'Playfair Display', serif;
+            background-color: #ffffff;
+            color: #6d7145;
+            border: 2px solid #6d7145;
+            padding: 12px 28px;
+            font-size: 18px;
+            border-radius: 8px;
+            text-decoration: none;
+            display: inline-block;
+            transition: all 0.3s ease;
+        }
+
+        #address-button:hover {
+            background-color: #6d7145;
+            color: #ffffff;
+            border: #6d7145 solid 2px;
+        }
+
+    </style>
+</head>
+<body>
+<video id="envelope-animation" autoplay muted playsinline>
+    <source src="videos/InvitationAnimation.mp4" type="video/mp4" />
+    Your browser does not support the video tag.
+</video>
+
+<div class="content" id="after-video">
+    <img id="save-the-date" src="photos/save-the-date.png" alt="Save the Date" />
+    <a id="address-button" href="https://www.theknot.com/ac/moniqueandwilson" target="_blank" rel="noopener noreferrer">Share Your Mailing Address</a>
+</div>
+
+<script>
+    const video = document.getElementById('envelope-animation');
+    const content = document.getElementById('after-video');
+
+    window.onload = function () {
+        video.onended = function () {
+            video.style.display = 'none';
+            setTimeout(() => {
+                content.classList.add('show');
+            }, 500);
+        };
+    };
+</script>
+
+</body>
+</html>

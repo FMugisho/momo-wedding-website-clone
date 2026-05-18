@@ -1,0 +1,440 @@
+// Wedding Website JavaScript
+
+document.addEventListener('DOMContentLoaded', function() {
+    // Mobile Navigation Toggle
+    const mobileNavButton = document.querySelector('[data-testid="MobileNav__Button"]');
+    const mobileNav = document.querySelector('.mobile-nav');
+    const hamburgerIcon = document.querySelector('[data-testid="HamburgerIcon"]');
+
+    if (mobileNavButton && mobileNav) {
+        mobileNavButton.addEventListener('click', function() {
+            const isOpen = mobileNav.style.height !== '0px' && mobileNav.style.height !== '';
+
+            if (isOpen) {
+                // Close mobile nav
+                mobileNav.style.height = '0';
+                hamburgerIcon.style.transform = 'rotate(0deg)';
+            } else {
+                // Open mobile nav
+                mobileNav.style.height = '100vh';
+                hamburgerIcon.style.transform = 'rotate(180deg)';
+            }
+        });
+    }
+
+    // Countdown Timer
+    function updateCountdown() {
+        const weddingDate = new Date('August 8, 2026').getTime();
+        const now = new Date().getTime();
+        const distance = weddingDate - now;
+
+        const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+        const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+        const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+        const countdownElements = document.querySelectorAll('[data-testid="header-countdown"]');
+        countdownElements.forEach(element => {
+            if (distance > 0) {
+                element.textContent = `${days} Days To Go!`;
+            } else {
+                element.textContent = "Today's the Day!";
+            }
+        });
+    }
+
+    // Update countdown immediately and then every second
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+
+    // Smooth Scrolling for Navigation Links
+    const navLinks = document.querySelectorAll('.nav-link');
+
+    navLinks.forEach(link => {
+        link.addEventListener('click', function(e) {
+            const href = this.getAttribute('href');
+
+            // Only intercept anchor links (e.g., #section)
+            if (href.startsWith('#')) {
+                e.preventDefault();
+                const targetId = href.substring(1);
+                const targetSection = document.getElementById(targetId);
+
+                if (targetSection) {
+                    targetSection.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+
+                // Close mobile nav if open
+                if (mobileNav && mobileNav.style.height !== '0px' && mobileNav.style.height !== '') {
+                    mobileNav.style.height = '0';
+                    hamburgerIcon.style.transform = 'rotate(0deg)';
+                }
+            }
+        });
+    });
+
+    // Active Navigation Link Highlighting
+    function updateActiveNavLink() {
+        const sections = document.querySelectorAll('section[id]');
+        const navLinks = document.querySelectorAll('.nav-link');
+
+        let current = '';
+
+        sections.forEach(section => {
+            const sectionTop = section.offsetTop;
+            const sectionHeight = section.clientHeight;
+
+            if (window.pageYOffset >= (sectionTop - 200)) {
+                current = section.getAttribute('id');
+            }
+        });
+
+        navLinks.forEach(link => {
+            link.classList.remove('active');
+            const linkText = link.querySelector('.nav-text');
+            if (linkText) {
+                linkText.classList.remove('active');
+            }
+
+            if (link.getAttribute('href') === `#${current}`) {
+                link.classList.add('active');
+                const linkText = link.querySelector('.nav-text');
+                if (linkText) {
+                    linkText.classList.add('active');
+                }
+            }
+        });
+    }
+
+    // Update active nav link on scroll
+    window.addEventListener('scroll', updateActiveNavLink);
+
+    // Initialize active nav link
+    updateActiveNavLink();
+
+    // Close mobile nav when clicking outside
+    document.addEventListener('click', function(e) {
+        if (mobileNav && mobileNavButton) {
+            if (!mobileNav.contains(e.target) && !mobileNavButton.contains(e.target)) {
+                mobileNav.style.height = '0';
+                hamburgerIcon.style.transform = 'rotate(0deg)';
+            }
+        }
+    });
+
+    // Close mobile nav on window resize
+    window.addEventListener('resize', function() {
+        if (window.innerWidth >= 768) {
+            if (mobileNav) {
+                mobileNav.style.height = '0';
+            }
+            if (hamburgerIcon) {
+                hamburgerIcon.style.transform = 'rotate(0deg)';
+            }
+        }
+    });
+
+    // Add loading animation for images
+    const images = document.querySelectorAll('img');
+    images.forEach(img => {
+        img.addEventListener('load', function() {
+            this.style.opacity = '1';
+        });
+
+        img.addEventListener('error', function() {
+            this.style.opacity = '0.5';
+        });
+    });
+
+    // Add intersection observer for animations
+    const observerOptions = {
+        threshold: 0.1,
+        rootMargin: '0px 0px -50px 0px'
+    };
+
+    const observer = new IntersectionObserver(function(entries) {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.style.opacity = '1';
+                entry.target.style.transform = 'translateY(0)';
+            }
+        });
+    }, observerOptions);
+
+    // Observe elements for animation
+    const animatedElements = document.querySelectorAll('.event-container, .date-location-section');
+    animatedElements.forEach(el => {
+        el.style.opacity = '0';
+        el.style.transform = 'translateY(20px)';
+        el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+        observer.observe(el);
+    });
+
+    // Animate timeline items on scroll
+    const timelineItems = document.querySelectorAll('.timeline-item');
+    const timelineObserver = new IntersectionObserver(function(entries) {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('visible');
+            }
+        });
+    }, { threshold: 0.1 });
+    timelineItems.forEach(item => {
+        timelineObserver.observe(item);
+    });
+
+    // Add touch support for mobile navigation
+    let touchStartY = 0;
+    let touchEndY = 0;
+
+    document.addEventListener('touchstart', function(e) {
+        touchStartY = e.changedTouches[0].screenY;
+    });
+
+    document.addEventListener('touchend', function(e) {
+        touchEndY = e.changedTouches[0].screenY;
+        handleSwipe();
+    });
+
+    function handleSwipe() {
+        const swipeThreshold = 50;
+        const swipeDistance = touchStartY - touchEndY;
+
+        if (Math.abs(swipeDistance) > swipeThreshold) {
+            if (swipeDistance > 0 && mobileNav && mobileNav.style.height === '0px') {
+                // Swipe up - open nav
+                mobileNav.style.height = '100vh';
+                hamburgerIcon.style.transform = 'rotate(180deg)';
+            } else if (swipeDistance < 0 && mobileNav && mobileNav.style.height !== '0px') {
+                // Swipe down - close nav
+                mobileNav.style.height = '0';
+                hamburgerIcon.style.transform = 'rotate(0deg)';
+            }
+        }
+    }
+
+    // Add keyboard navigation support
+    document.addEventListener('keydown', function(e) {
+        if (e.key === 'Escape' && mobileNav && mobileNav.style.height !== '0px') {
+            mobileNav.style.height = '0';
+            hamburgerIcon.style.transform = 'rotate(0deg)';
+        }
+    });
+
+    // Performance optimization: Debounce scroll events
+    function debounce(func, wait) {
+        let timeout;
+        return function executedFunction(...args) {
+            const later = () => {
+                clearTimeout(timeout);
+                func(...args);
+            };
+            clearTimeout(timeout);
+            timeout = setTimeout(later, wait);
+        };
+    }
+
+    // Apply debouncing to scroll events
+    const debouncedUpdateActiveNavLink = debounce(updateActiveNavLink, 10);
+    window.addEventListener('scroll', debouncedUpdateActiveNavLink);
+
+    // Add focus management for accessibility
+    const focusableElements = document.querySelectorAll('a, button, input, textarea, select, [tabindex]:not([tabindex="-1"])');
+
+    function trapFocus(element) {
+        const focusableContent = element.querySelectorAll('a, button, input, textarea, select, [tabindex]:not([tabindex="-1"])');
+        const firstFocusableElement = focusableContent[0];
+        const lastFocusableElement = focusableContent[focusableContent.length - 1];
+
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Tab') {
+                if (e.shiftKey) {
+                    if (document.activeElement === firstFocusableElement) {
+                        lastFocusableElement.focus();
+                        e.preventDefault();
+                    }
+                } else {
+                    if (document.activeElement === lastFocusableElement) {
+                        firstFocusableElement.focus();
+                        e.preventDefault();
+                    }
+                }
+            }
+        });
+    }
+
+    // Apply focus trapping to mobile navigation
+    if (mobileNav) {
+        trapFocus(mobileNav);
+    }
+
+    // Add ARIA labels and roles for accessibility
+    if (mobileNavButton) {
+        mobileNavButton.setAttribute('aria-label', 'Toggle navigation menu');
+        mobileNavButton.setAttribute('aria-expanded', 'false');
+
+        mobileNavButton.addEventListener('click', function() {
+            const isExpanded = this.getAttribute('aria-expanded') === 'true';
+            this.setAttribute('aria-expanded', !isExpanded);
+        });
+    }
+
+    if (mobileNav) {
+        mobileNav.setAttribute('aria-hidden', 'true');
+
+        // Update aria-hidden when nav opens/closes
+        const observer = new MutationObserver(function(mutations) {
+            mutations.forEach(function(mutation) {
+                if (mutation.type === 'style') {
+                    const isHidden = mobileNav.style.height === '0px' || mobileNav.style.height === '';
+                    mobileNav.setAttribute('aria-hidden', isHidden);
+                }
+            });
+        });
+
+        observer.observe(mobileNav, {
+            attributes: true,
+            attributeFilter: ['style']
+        });
+    }
+
+    // Add loading state management
+    window.addEventListener('load', function() {
+        document.body.classList.add('loaded');
+    });
+
+    // Lightbox for Photos Gallery
+    const galleryPhotos = document.querySelectorAll('.gallery-photo');
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImg = document.querySelector('.lightbox-img');
+    const lightboxClose = document.querySelector('.lightbox-close');
+
+    if (galleryPhotos && lightbox && lightboxImg && lightboxClose) {
+        galleryPhotos.forEach(photo => {
+            photo.addEventListener('click', function() {
+                const fullSrc = this.getAttribute('data-full') || this.src;
+                lightboxImg.src = fullSrc;
+                lightbox.style.display = 'flex';
+                setTimeout(() => { lightbox.style.opacity = 1; }, 10);
+                document.body.style.overflow = 'hidden';
+            });
+        });
+        function closeLightbox() {
+            lightbox.style.opacity = 0;
+            setTimeout(() => {
+                lightbox.style.display = 'none';
+                lightboxImg.src = '';
+                document.body.style.overflow = '';
+            }, 200);
+        }
+        lightboxClose.addEventListener('click', closeLightbox);
+        lightboxClose.addEventListener('keydown', function(e) {
+            if (e.key === 'Enter' || e.key === ' ') closeLightbox();
+        });
+        lightbox.addEventListener('click', function(e) {
+            if (e.target === lightbox) closeLightbox();
+        });
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape' && lightbox.style.display === 'flex') closeLightbox();
+        });
+    }
+
+    // Q + A Accordion
+    const qaQuestions = document.querySelectorAll('.qa-question');
+    qaQuestions.forEach(btn => {
+        btn.addEventListener('click', function() {
+            const item = this.parentElement;
+            const isOpen = item.classList.contains('open');
+            if (isOpen) {
+                item.classList.remove('open');
+                this.setAttribute('aria-expanded', 'false');
+            } else {
+                item.classList.add('open');
+                this.setAttribute('aria-expanded', 'true');
+            }
+        });
+    });
+
+    /* ===============================
+       Our Story – Fade-in on Scroll
+       =============================== */
+
+    const storyCards = document.querySelectorAll('.story-card');
+
+    if (storyCards.length > 0 && 'IntersectionObserver' in window) {
+        const storyObserver = new IntersectionObserver(
+            (entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('is-visible');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            },
+            {
+                threshold: 0.15,
+                rootMargin: '0px 0px -60px 0px'
+            }
+        );
+
+        storyCards.forEach(card => {
+            storyObserver.observe(card);
+        });
+    } else {
+        // Fallback: show cards immediately
+        storyCards.forEach(card => {
+            card.classList.add('is-visible');
+        });
+    }
+
+    /* ===============================
+       Things to Do – Tab Filtering
+       =============================== */
+
+    const tabs = document.querySelectorAll('.tab');
+    const thingCards = document.querySelectorAll('.thing-card');
+
+    if (tabs.length > 0 && thingCards.length > 0) {
+        tabs.forEach(tab => {
+            tab.addEventListener('click', function() {
+                // Remove active class from all tabs
+                tabs.forEach(t => t.classList.remove('active'));
+                // Add active class to clicked tab
+                this.classList.add('active');
+
+                // Map tab text to data-category values
+                const tabText = this.textContent.toLowerCase();
+                let targetCategory;
+
+                if (tabText.includes('active')) {
+                    targetCategory = 'active';
+                } else if (tabText.includes('family')) {
+                    targetCategory = 'family';
+                } else if (tabText.includes('leisure')) {
+                    targetCategory = 'leisure';
+                }
+
+                // Filter cards
+                thingCards.forEach(card => {
+                    const cardCategory = card.getAttribute('data-category');
+                    if (cardCategory === targetCategory) {
+                        card.classList.remove('hidden');
+                    } else {
+                        card.classList.add('hidden');
+                    }
+                });
+            });
+        });
+
+        // Initialize: show only active category cards
+        const firstTab = tabs[0];
+        if (firstTab) {
+            firstTab.click();
+        }
+    }
+
+    console.log('Wedding Website JavaScript loaded successfully');
+});
